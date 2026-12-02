@@ -11,13 +11,15 @@ export default function Newsletter() {
         <p>Tack! Vi hör av oss snart.</p>
       ) : (
         <div className="newsletter-form">
+          <label htmlFor="newsletter-email" className="visually-hidden">E-postadress</label>
           <input
-            tabIndex={1}
+            id="newsletter-email"
+            type="email"
             placeholder="Din e-postadress"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-          <div className="btn btn-primary" onClick={() => email && setDone(true)}>Prenumerera</div>
+          <button type="button" className="btn btn-primary" onClick={() => email && setDone(true)}>Prenumerera</button>
         </div>
       )}
     </div>

@@ -28,7 +28,10 @@ export default function Menu() {
       <p className="muted">Allt bakas på plats varje morgon. Fråga personalen om allergener.</p>
 
       <div className="filters">
+        <label htmlFor="menu-search" className="visually-hidden">Sök i menyn</label>
         <input
+          id="menu-search"
+          type="search"
           className="search"
           placeholder="Sök bland bakverk och drycker..."
           value={input}
@@ -37,7 +40,8 @@ export default function Menu() {
             updateQuery(e.target.value)
           }}
         />
-        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+        <label htmlFor="menu-sort" className="visually-hidden">Sortera</label>
+        <select id="menu-sort" value={sort} onChange={(e) => setSort(e.target.value)}>
           <option value="popular">Populärast</option>
           <option value="price-asc">Pris: lägst först</option>
           <option value="price-desc">Pris: högst först</option>
@@ -46,9 +50,9 @@ export default function Menu() {
 
       <div className="chips">
         {['alla', ...Object.keys(categories)].map((c) => (
-          <div key={c} className={`chip ${category === c ? 'chip-active' : ''}`} onClick={() => setCategory(c)}>
+          <button type="button" key={c} className={`chip ${category === c ? 'chip-active' : ''}`} onClick={() => setCategory(c)}>
             {c === 'alla' ? 'Alla' : categories[c]}
-          </div>
+          </button>
         ))}
       </div>
 

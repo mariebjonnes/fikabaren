@@ -14,7 +14,7 @@ export default function About() {
   return (
     <div className="page">
       <div className="page-title">Om Fikabaren</div>
-      <img src="/images/about/interior.png" className="about-hero" />
+      <img src="/images/about/interior.png" alt="Fikabarens interiör" className="about-hero" />
 
       <div className="about-text">
         <p>
@@ -51,7 +51,7 @@ export default function About() {
       <div className="team">
         {team.map((m) => (
           <div key={m.name} className="team-member">
-            <img src={m.image} />
+            <img src={m.image} alt={m.name} />
             <div className="team-name">{m.name}</div>
             <div className="muted">{m.role}</div>
           </div>

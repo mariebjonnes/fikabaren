@@ -4,7 +4,7 @@ import Icon from './Icon'
 
 export default function Footer() {
   return (
-    <div className="footer">
+    <footer className="footer">
       <div className="footer-grid">
         <div>
           <div className="footer-title">Fikabaren</div>
@@ -25,13 +25,13 @@ export default function Footer() {
         <div>
           <div className="footer-title">Följ oss</div>
           <div className="social">
-            <a href="https://instagram.com" target="_blank"><Icon name="Camera" /></a>
-            <a href="https://facebook.com" target="_blank"><Icon name="Users" /></a>
-            <a href="https://x.com" target="_blank"><Icon name="AtSign" /></a>
+            <a href="https://instagram.com" target="_blank" rel="noreferrer"><Icon name="Camera" /><span className="visually-hidden">Instagram</span></a>
+            <a href="https://facebook.com" target="_blank" rel="noreferrer"><Icon name="Users" /><span className="visually-hidden">Facebook</span></a>
+            <a href="https://x.com" target="_blank" rel="noreferrer"><Icon name="AtSign" /><span className="visually-hidden">X</span></a>
           </div>
         </div>
       </div>
       <p className="copyright">© {new Date().getFullYear()} Fikabaren AB</p>
-    </div>
+    </footer>
   )
 }

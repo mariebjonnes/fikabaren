@@ -13,7 +13,7 @@ export default function CookieBanner() {
   return (
     <div className="cookie-banner">
       <p>Vi använder kakor 🍪 (både de digitala och de goda) för att förbättra din upplevelse.</p>
-      <div className="btn btn-small" onClick={accept}>Okej!</div>
+      <button type="button" className="btn btn-small" onClick={accept}>Okej!</button>
     </div>
   )
 }
