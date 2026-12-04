@@ -9,7 +9,7 @@ export default function ProductCard({ product }) {
   return (
     <div className="card">
       <Link to={`/meny/${product.id}`}>
-        <img src={product.image} alt={product.name} className="card-img" />
+        <img src={product.image} alt={product.name} className="card-img" width="1200" height="900" />
       </Link>
       <div className="card-body">
         <div className="card-title">{product.name}</div>
