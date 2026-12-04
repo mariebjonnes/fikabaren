@@ -2,10 +2,10 @@ import { Bar, Line } from 'react-chartjs-2'
 import 'chart.js/auto'
 
 const team = [
-  { name: 'Birgitta Lind', role: 'Grundare & bagare', image: '/images/about/team-1.png' },
-  { name: 'Jonas Ek', role: 'Konditor', image: '/images/about/team-2.png' },
-  { name: 'Amira Haddad', role: 'Barista', image: '/images/about/team-3.png' },
-  { name: 'Pelle Sundin', role: 'Kafévärd', image: '/images/about/team-4.png' },
+  { name: 'Birgitta Lind', role: 'Grundare & bagare', image: '/images/about/team-1.jpg' },
+  { name: 'Jonas Ek', role: 'Konditor', image: '/images/about/team-2.jpg' },
+  { name: 'Amira Haddad', role: 'Barista', image: '/images/about/team-3.jpg' },
+  { name: 'Pelle Sundin', role: 'Kafévärd', image: '/images/about/team-4.jpg' },
 ]
 
 const years = ['2019', '2020', '2021', '2022', '2023', '2024', '2025']
@@ -14,7 +14,7 @@ export default function About() {
   return (
     <div className="page">
       <div className="page-title">Om Fikabaren</div>
-      <img src="/images/about/interior.png" alt="Fikabarens interiör" className="about-hero" />
+      <img src="/images/about/interior.jpg" alt="Fikabarens interiör" className="about-hero" width="1800" height="1200" />
 
       <div className="about-text">
         <p>
@@ -51,7 +51,7 @@ export default function About() {
       <div className="team">
         {team.map((m) => (
           <div key={m.name} className="team-member">
-            <img src={m.image} alt={m.name} />
+            <img src={m.image} alt={m.name} width="600" height="600" loading="lazy" />
             <div className="team-name">{m.name}</div>
             <div className="muted">{m.role}</div>
           </div>

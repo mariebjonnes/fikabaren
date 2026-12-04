@@ -11,7 +11,7 @@ export default function Header() {
     <header className="header">
       <div className="header-inner">
         <Link to="/" className="logo">
-          <img src="/images/logo.png" alt="Fikabaren" />
+          <img src="/images/logo.png" alt="Fikabaren" width="1600" height="480" />
         </Link>
 
         <nav className={`nav ${open ? 'nav-open' : ''}`} aria-label="Huvudmeny">
