@@ -19,7 +19,7 @@ export default function Home() {
     if (!reviews) return
     const t = setTimeout(() => setShownReviews(latestReviews(reviews, 3)), 900)
     return () => clearTimeout(t)
-  }, [])
+  }, [reviews])
 
   return (
     <div>

@@ -58,8 +58,8 @@ export default function Product() {
         <div className="product-info">
           <div className="page-title">{product.name}</div>
           <div className="muted">
-            {categories[product.category]} .{' '}
-            {reviews ? ` ★ ${avg}  (${productReviews.length} omdömen)` : 'Laddar omdömen...'}
+            {categories[product.category]} ·{' '}
+            {reviews ? `★ ${avg} (${productReviews.length} omdömen)` : 'Laddar omdömen...'}
           </div>
           <p className="product-desc">{product.description}</p>
           <div className="price big">{formatPrice(product.price)}</div>
