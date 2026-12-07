@@ -5,6 +5,6 @@ export default function useReviews() {
 
   useEffect(() => {
     import('../data/reviews.json').then((m) => setReviews(m.default))
-  }, [reviews])
+  }, [])
   return reviews
 }
