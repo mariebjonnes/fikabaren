@@ -12,11 +12,11 @@ export default function Home() {
   const [shownReviews, setShownReviews] = useState([])
   const reviews = useReviews()
 
-  // Räknas om vid när recensioner ändras
-const favorites = useMemo(
+  // Räknas om när recensioner ändras
+  const favorites = useMemo(
     () => (reviews ? scoreProducts(products, reviews).slice(0, 6) : []),
-  [reviews]
-)
+    [reviews]
+  )
 
   useEffect(() => {
     if (!reviews) return
