@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import Hero from '../components/Hero'
 import ProductCard from '../components/ProductCard'
@@ -13,13 +13,16 @@ export default function Home() {
   const reviews = useReviews()
 
   // Räknas om vid varje rendering
-  const favorites = reviews ? scoreProducts(products, reviews).slice(0, 6) : []
+const favorites = useMemo(
+  () => (reviews ? scoreProducts(products, reviews).slice(0, 6) : []),
+  [reviews]
+)
 
   useEffect(() => {
     if (!reviews) return
     const t = setTimeout(() => setShownReviews(latestReviews(reviews, 3)), 900)
     return () => clearTimeout(t)
-  }, [reviews])
+  }, [])
 
   return (
     <div>
