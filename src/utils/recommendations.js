@@ -1,4 +1,7 @@
-import _ from 'lodash'
+import orderBy from 'lodash/orderBy'
+import meanBy from 'lodash/meanBy'
+import take from 'lodash/take'
+import cloneDeep from 'lodash/cloneDeep'
 
 const POSITIVE = [
   'fantastisk',
@@ -28,7 +31,7 @@ const NEGATIVE = [
 
 // Räknar fram "smartaste" rekommendationerna utifrån alla recensioner
 export function scoreProducts(products, reviews) {
-  return _.orderBy(
+  return orderBy(
     products.map((product) => {
       const productReviews = reviews.filter((r) => r.productId === product.id)
       let sentiment = 0
@@ -43,7 +46,7 @@ export function scoreProducts(products, reviews) {
           })
         })
       })
-      const avg = _.meanBy(productReviews, 'rating') || 0
+      const avg = meanBy(productReviews, 'rating') || 0
       return {
         ...product,
         avg: Math.round(avg * 10) / 10,
@@ -57,5 +60,5 @@ export function scoreProducts(products, reviews) {
 }
 
 export function latestReviews(reviews, n) {
-  return _.take(_.orderBy(_.cloneDeep(reviews), ['date'], ['desc']), n)
+  return take(orderBy(cloneDeep(reviews), ['date'], ['desc']), n)
 }
