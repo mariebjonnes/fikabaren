@@ -1,23 +1,28 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import Hero from '../components/Hero'
 import ProductCard from '../components/ProductCard'
 import ReviewList from '../components/ReviewList'
 import Newsletter from '../components/Newsletter'
 import products from '../data/products'
-import reviews from '../data/reviews.json'
+import useReviews from '../hooks/useReviews'
 import { scoreProducts, latestReviews } from '../utils/recommendations'
 
 export default function Home() {
   const [shownReviews, setShownReviews] = useState([])
+  const reviews = useReviews()
 
-  // Räknas om vid varje rendering
-  const favorites = scoreProducts(products, reviews).slice(0, 6)
+  // Räknas om när recensioner ändras
+  const favorites = useMemo(
+    () => (reviews ? scoreProducts(products, reviews).slice(0, 6) : []),
+    [reviews],
+  )
 
   useEffect(() => {
+    if (!reviews) return
     const t = setTimeout(() => setShownReviews(latestReviews(reviews, 3)), 900)
     return () => clearTimeout(t)
-  }, [])
+  }, [reviews])
 
   return (
     <div>
@@ -35,7 +40,8 @@ export default function Home() {
       <div className="section">
         <h3>Veckans favoriter</h3>
         <p className="muted">
-          Utvalda av våra gäster baserat på {reviews.length} recensioner.
+          Utvalda av våra gäster baserat på {reviews?.length ?? '...'}{' '}
+          recensioner.
         </p>
         <div className="grid">
           {favorites.map((p) => (

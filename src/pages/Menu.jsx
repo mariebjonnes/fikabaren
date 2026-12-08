@@ -1,5 +1,8 @@
 import { useCallback, useState } from 'react'
-import _ from 'lodash'
+import debounce from 'lodash/debounce'
+import sortBy from 'lodash/sortBy'
+import reverse from 'lodash/reverse'
+import groupBy from 'lodash/groupBy'
 import ProductCard from '../components/ProductCard'
 import products, { categories } from '../data/products'
 
@@ -10,7 +13,7 @@ export default function Menu() {
   const [sort, setSort] = useState('popular')
 
   const updateQuery = useCallback(
-    _.debounce((q) => setQuery(q), 250),
+    debounce((q) => setQuery(q), 250),
     [],
   )
 
@@ -20,12 +23,12 @@ export default function Menu() {
       (p.name.toLowerCase().includes(query.toLowerCase()) ||
         p.description.toLowerCase().includes(query.toLowerCase())),
   )
-  if (sort === 'price-asc') filtered = _.sortBy(filtered, 'price')
-  if (sort === 'price-desc') filtered = _.reverse(_.sortBy(filtered, 'price'))
+  if (sort === 'price-asc') filtered = sortBy(filtered, 'price')
+  if (sort === 'price-desc') filtered = reverse(sortBy(filtered, 'price'))
   if (sort === 'popular')
-    filtered = _.sortBy(filtered, (p) => (p.popular ? 0 : 1))
+    filtered = sortBy(filtered, (p) => (p.popular ? 0 : 1))
 
-  const grouped = _.groupBy(filtered, 'category')
+  const grouped = groupBy(filtered, 'category')
 
   return (
     <div className="page">

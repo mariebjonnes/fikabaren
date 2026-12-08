@@ -1,9 +1,15 @@
 import { Link, useParams } from 'react-router-dom'
-import _ from 'lodash'
+import find from 'lodash/find'
+import filter from 'lodash/filter'
+import orderBy from 'lodash/orderBy'
+import round from 'lodash/round'
+import meanBy from 'lodash/meanBy'
+import sampleSize from 'lodash/sampleSize'
 import products, { categories } from '../data/products'
-import reviews from '../data/reviews.json'
+import useReviews from '../hooks/useReviews'
 import { useCart } from '../context/CartContext'
 import { formatPrice } from '../utils/format'
+import { useMemo } from 'react'
 import ReviewList from '../components/ReviewList'
 import ProductCard from '../components/ProductCard'
 import Icon from '../components/Icon'
@@ -11,7 +17,21 @@ import Icon from '../components/Icon'
 export default function Product() {
   const { id } = useParams()
   const { add } = useCart()
-  const product = _.find(products, { id })
+  const product = find(products, { id })
+  const reviews = useReviews()
+  const related = useMemo(
+    () =>
+      product
+        ? sampleSize(
+            filter(
+              products,
+              (p) => p.category === product.category && p.id !== id,
+            ),
+            3,
+          )
+        : [],
+    [id],
+  )
 
   if (!product) {
     return (
@@ -22,16 +42,12 @@ export default function Product() {
     )
   }
 
-  const productReviews = _.orderBy(
-    _.filter(reviews, { productId: id }),
+  const productReviews = orderBy(
+    filter(reviews, { productId: id }),
     ['date'],
     ['desc'],
   )
-  const avg = _.round(_.meanBy(productReviews, 'rating'), 1)
-  const related = _.sampleSize(
-    _.filter(products, (p) => p.category === product.category && p.id !== id),
-    3,
-  )
+  const avg = round(meanBy(productReviews, 'rating'), 1)
 
   return (
     <div className="page">
@@ -49,8 +65,10 @@ export default function Product() {
         <div className="product-info">
           <div className="page-title">{product.name}</div>
           <div className="muted">
-            {categories[product.category]} · ★ {avg} ({productReviews.length}{' '}
-            omdömen)
+            {categories[product.category]} ·{' '}
+            {reviews
+              ? `★ ${avg} (${productReviews.length} omdömen)`
+              : 'Laddar omdömen...'}
           </div>
           <p className="product-desc">{product.description}</p>
           <div className="price big">{formatPrice(product.price)}</div>

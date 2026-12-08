@@ -1,5 +1,6 @@
-import moment from 'moment/min/moment-with-locales'
-import _ from 'lodash'
+import moment from 'moment'
+import 'moment/dist/locale/sv'
+import capitalize from 'lodash/capitalize'
 
 moment.locale('sv')
 
@@ -9,7 +10,7 @@ export const formatDate = (iso) => moment(iso).format('D MMMM YYYY')
 
 export const fromNow = (iso) => moment(iso).fromNow()
 
-export const today = () => _.capitalize(moment().format('dddd'))
+export const today = () => capitalize(moment().format('dddd'))
 
 export const isOpenNow = () => {
   const now = moment()
