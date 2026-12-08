@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-lighthouse:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hämta koden
+        uses: actions/checkout@v4
+
+      - name: Installera Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Installera paket
+        run: npm ci
+
+      - name: Bygg projektet
+        run: npm run build
+
+      - name: Kör Lighthouse CI
+        run: npx --yes @lhci/cli@0.15.1 autorun
+
+      - name: Spara Lighthouse-rapporter
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-rapporter
+          path: reports/lighthouse-ci
