@@ -15,7 +15,7 @@ export default function Home() {
   // Räknas om när recensioner ändras
   const favorites = useMemo(
     () => (reviews ? scoreProducts(products, reviews).slice(0, 6) : []),
-    [reviews]
+    [reviews],
   )
 
   useEffect(() => {
@@ -39,7 +39,10 @@ export default function Home() {
 
       <div className="section">
         <h3>Veckans favoriter</h3>
-        <p className="muted">Utvalda av våra gäster baserat på {reviews?.length ?? '...'} recensioner.</p>
+        <p className="muted">
+          Utvalda av våra gäster baserat på {reviews?.length ?? '...'}{' '}
+          recensioner.
+        </p>
         <div className="grid">
           {favorites.map((p) => (
             <ProductCard key={p.id} product={p} />

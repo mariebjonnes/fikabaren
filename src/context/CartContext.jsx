@@ -24,7 +24,8 @@ export function CartProvider({ children }) {
   const add = (id) => {
     setItems((prev) => {
       const existing = find(prev, { id })
-      if (existing) return map(prev, (i) => (i.id === id ? { ...i, qty: i.qty + 1 } : i))
+      if (existing)
+        return map(prev, (i) => (i.id === id ? { ...i, qty: i.qty + 1 } : i))
       return [...prev, { id, qty: 1 }]
     })
   }
@@ -32,11 +33,18 @@ export function CartProvider({ children }) {
   const remove = (id) => setItems((prev) => reject(prev, { id }))
 
   const setQty = (id, qty) =>
-    setItems((prev) => compact(map(prev, (i) => (i.id === id ? (qty > 0 ? { ...i, qty } : null) : i))))
+    setItems((prev) =>
+      compact(
+        map(prev, (i) => (i.id === id ? (qty > 0 ? { ...i, qty } : null) : i)),
+      ),
+    )
 
   const clear = () => setItems([])
 
-  const detailed = map(items, (i) => ({ ...i, product: find(products, { id: i.id }) })).filter((i) => i.product)
+  const detailed = map(items, (i) => ({
+    ...i,
+    product: find(products, { id: i.id }),
+  })).filter((i) => i.product)
   const count = sumBy(items, 'qty')
   const total = sumBy(detailed, (i) => i.qty * i.product.price)
 

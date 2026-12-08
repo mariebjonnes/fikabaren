@@ -23,7 +23,10 @@ export default function Product() {
     () =>
       product
         ? sampleSize(
-            filter(products, (p) => p.category === product.category && p.id !== id),
+            filter(
+              products,
+              (p) => p.category === product.category && p.id !== id,
+            ),
             3,
           )
         : [],
@@ -39,7 +42,11 @@ export default function Product() {
     )
   }
 
-  const productReviews = orderBy(filter(reviews, { productId: id }), ['date'], ['desc'])
+  const productReviews = orderBy(
+    filter(reviews, { productId: id }),
+    ['date'],
+    ['desc'],
+  )
   const avg = round(meanBy(productReviews, 'rating'), 1)
 
   return (
@@ -59,11 +66,17 @@ export default function Product() {
           <div className="page-title">{product.name}</div>
           <div className="muted">
             {categories[product.category]} ·{' '}
-            {reviews ? `★ ${avg} (${productReviews.length} omdömen)` : 'Laddar omdömen...'}
+            {reviews
+              ? `★ ${avg} (${productReviews.length} omdömen)`
+              : 'Laddar omdömen...'}
           </div>
           <p className="product-desc">{product.description}</p>
           <div className="price big">{formatPrice(product.price)}</div>
-          {product.allergens.length > 0 && <p className="allergens">Innehåller: {product.allergens.join(', ')}</p>}
+          {product.allergens.length > 0 && (
+            <p className="allergens">
+              Innehåller: {product.allergens.join(', ')}
+            </p>
+          )}
           <div className="btn btn-primary" onClick={() => add(product.id)}>
             <Icon name="ShoppingBag" size={18} /> Lägg i varukorgen
           </div>

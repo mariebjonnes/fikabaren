@@ -10,7 +10,15 @@ import {
   Legend,
 } from 'chart.js'
 
-Chart.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, Tooltip, Legend)
+Chart.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  LineElement,
+  PointElement,
+  Tooltip,
+  Legend,
+)
 
 const team = [
   {

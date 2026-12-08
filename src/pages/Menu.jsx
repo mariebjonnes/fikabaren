@@ -20,11 +20,13 @@ export default function Menu() {
   let filtered = products.filter(
     (p) =>
       (category === 'alla' || p.category === category) &&
-      (p.name.toLowerCase().includes(query.toLowerCase()) || p.description.toLowerCase().includes(query.toLowerCase())),
+      (p.name.toLowerCase().includes(query.toLowerCase()) ||
+        p.description.toLowerCase().includes(query.toLowerCase())),
   )
   if (sort === 'price-asc') filtered = sortBy(filtered, 'price')
   if (sort === 'price-desc') filtered = reverse(sortBy(filtered, 'price'))
-  if (sort === 'popular') filtered = sortBy(filtered, (p) => (p.popular ? 0 : 1))
+  if (sort === 'popular')
+    filtered = sortBy(filtered, (p) => (p.popular ? 0 : 1))
 
   const grouped = groupBy(filtered, 'category')
 
