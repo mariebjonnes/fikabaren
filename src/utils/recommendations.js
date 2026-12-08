@@ -1,7 +1,30 @@
 import _ from 'lodash'
 
-const POSITIVE = ['fantastisk', 'god', 'härlig', 'perfekt', 'mysig', 'trevlig', 'bästa', 'underbar', 'färsk', 'saftig', 'prisvärd', 'snabb']
-const NEGATIVE = ['torr', 'dyr', 'sur', 'kall', 'långsam', 'trång', 'bränd', 'seg', 'tråkig']
+const POSITIVE = [
+  'fantastisk',
+  'god',
+  'härlig',
+  'perfekt',
+  'mysig',
+  'trevlig',
+  'bästa',
+  'underbar',
+  'färsk',
+  'saftig',
+  'prisvärd',
+  'snabb',
+]
+const NEGATIVE = [
+  'torr',
+  'dyr',
+  'sur',
+  'kall',
+  'långsam',
+  'trång',
+  'bränd',
+  'seg',
+  'tråkig',
+]
 
 // Räknar fram "smartaste" rekommendationerna utifrån alla recensioner
 export function scoreProducts(products, reviews) {
@@ -21,10 +44,15 @@ export function scoreProducts(products, reviews) {
         })
       })
       const avg = _.meanBy(productReviews, 'rating') || 0
-      return { ...product, avg: Math.round(avg * 10) / 10, count: productReviews.length, score: avg * 10 + sentiment / 20 }
+      return {
+        ...product,
+        avg: Math.round(avg * 10) / 10,
+        count: productReviews.length,
+        score: avg * 10 + sentiment / 20,
+      }
     }),
     ['score'],
-    ['desc']
+    ['desc'],
   )
 }
 

@@ -22,22 +22,42 @@ export default function Product() {
     )
   }
 
-  const productReviews = _.orderBy(_.filter(reviews, { productId: id }), ['date'], ['desc'])
+  const productReviews = _.orderBy(
+    _.filter(reviews, { productId: id }),
+    ['date'],
+    ['desc'],
+  )
   const avg = _.round(_.meanBy(productReviews, 'rating'), 1)
-  const related = _.sampleSize(_.filter(products, (p) => p.category === product.category && p.id !== id), 3)
+  const related = _.sampleSize(
+    _.filter(products, (p) => p.category === product.category && p.id !== id),
+    3,
+  )
 
   return (
     <div className="page">
-      <Link to="/meny" className="back"><Icon name="ArrowLeft" size={16} /> Tillbaka</Link>
+      <Link to="/meny" className="back">
+        <Icon name="ArrowLeft" size={16} /> Tillbaka
+      </Link>
       <div className="product">
-        <img src={product.image} alt={product.name} className="product-img" width="1200" height="900" />
+        <img
+          src={product.image}
+          alt={product.name}
+          className="product-img"
+          width="1200"
+          height="900"
+        />
         <div className="product-info">
           <div className="page-title">{product.name}</div>
-          <div className="muted">{categories[product.category]} · ★ {avg} ({productReviews.length} omdömen)</div>
+          <div className="muted">
+            {categories[product.category]} · ★ {avg} ({productReviews.length}{' '}
+            omdömen)
+          </div>
           <p className="product-desc">{product.description}</p>
           <div className="price big">{formatPrice(product.price)}</div>
           {product.allergens.length > 0 && (
-            <p className="allergens">Innehåller: {product.allergens.join(', ')}</p>
+            <p className="allergens">
+              Innehåller: {product.allergens.join(', ')}
+            </p>
           )}
           <div className="btn btn-primary" onClick={() => add(product.id)}>
             <Icon name="ShoppingBag" size={18} /> Lägg i varukorgen

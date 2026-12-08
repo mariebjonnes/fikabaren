@@ -9,26 +9,35 @@ export default function Menu() {
   const [category, setCategory] = useState('alla')
   const [sort, setSort] = useState('popular')
 
-  const updateQuery = useCallback(_.debounce((q) => setQuery(q), 250), [])
+  const updateQuery = useCallback(
+    _.debounce((q) => setQuery(q), 250),
+    [],
+  )
 
   let filtered = products.filter(
     (p) =>
       (category === 'alla' || p.category === category) &&
-      (p.name.toLowerCase().includes(query.toLowerCase()) || p.description.toLowerCase().includes(query.toLowerCase()))
+      (p.name.toLowerCase().includes(query.toLowerCase()) ||
+        p.description.toLowerCase().includes(query.toLowerCase())),
   )
   if (sort === 'price-asc') filtered = _.sortBy(filtered, 'price')
   if (sort === 'price-desc') filtered = _.reverse(_.sortBy(filtered, 'price'))
-  if (sort === 'popular') filtered = _.sortBy(filtered, (p) => (p.popular ? 0 : 1))
+  if (sort === 'popular')
+    filtered = _.sortBy(filtered, (p) => (p.popular ? 0 : 1))
 
   const grouped = _.groupBy(filtered, 'category')
 
   return (
     <div className="page">
       <div className="page-title">Vår meny</div>
-      <p className="muted">Allt bakas på plats varje morgon. Fråga personalen om allergener.</p>
+      <p className="muted">
+        Allt bakas på plats varje morgon. Fråga personalen om allergener.
+      </p>
 
       <div className="filters">
-        <label htmlFor="menu-search" className="visually-hidden">Sök i menyn</label>
+        <label htmlFor="menu-search" className="visually-hidden">
+          Sök i menyn
+        </label>
         <input
           id="menu-search"
           type="search"
@@ -40,8 +49,14 @@ export default function Menu() {
             updateQuery(e.target.value)
           }}
         />
-        <label htmlFor="menu-sort" className="visually-hidden">Sortera</label>
-        <select id="menu-sort" value={sort} onChange={(e) => setSort(e.target.value)}>
+        <label htmlFor="menu-sort" className="visually-hidden">
+          Sortera
+        </label>
+        <select
+          id="menu-sort"
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+        >
           <option value="popular">Populärast</option>
           <option value="price-asc">Pris: lägst först</option>
           <option value="price-desc">Pris: högst först</option>
@@ -50,7 +65,12 @@ export default function Menu() {
 
       <div className="chips">
         {['alla', ...Object.keys(categories)].map((c) => (
-          <button type="button" key={c} className={`chip ${category === c ? 'chip-active' : ''}`} onClick={() => setCategory(c)}>
+          <button
+            type="button"
+            key={c}
+            className={`chip ${category === c ? 'chip-active' : ''}`}
+            onClick={() => setCategory(c)}
+          >
             {c === 'alla' ? 'Alla' : categories[c]}
           </button>
         ))}
