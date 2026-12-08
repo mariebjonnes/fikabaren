@@ -17,7 +17,8 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    if (window.FikaTracker) window.FikaTracker.track('navigate', { path: location.pathname })
+    if (window.FikaTracker)
+      window.FikaTracker.track('navigate', { path: location.pathname })
   }, [location.pathname])
 
   return (

@@ -30,22 +30,48 @@ export default function Cart() {
           <div className="cart">
             {items.map(({ id, qty, product }) => (
               <div key={id} className="cart-row">
-                <img src={product.image} alt={product.name} className="cart-img" width="1200" height="900" />
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="cart-img"
+                  width="1200"
+                  height="900"
+                />
                 <div className="cart-name">{product.name}</div>
                 <div className="qty">
-                  <div className="btn btn-icon" onClick={() => setQty(id, qty - 1)}><Icon name="Minus" size={16} /></div>
+                  <div
+                    className="btn btn-icon"
+                    onClick={() => setQty(id, qty - 1)}
+                  >
+                    <Icon name="Minus" size={16} />
+                  </div>
                   <span>{qty}</span>
-                  <div className="btn btn-icon" onClick={() => setQty(id, qty + 1)}><Icon name="Plus" size={16} /></div>
+                  <div
+                    className="btn btn-icon"
+                    onClick={() => setQty(id, qty + 1)}
+                  >
+                    <Icon name="Plus" size={16} />
+                  </div>
                 </div>
                 <div className="price">{formatPrice(qty * product.price)}</div>
-                <div className="remove" onClick={() => remove(id)}><Icon name="Trash2" size={18} /></div>
+                <div className="remove" onClick={() => remove(id)}>
+                  <Icon name="Trash2" size={18} />
+                </div>
               </div>
             ))}
           </div>
           <div className="cart-total">
             Totalt: <span className="price big">{formatPrice(total)}</span>
           </div>
-          <div className="btn btn-primary" onClick={() => { clear(); setOrdered(true) }}>Beställ för upphämtning</div>
+          <div
+            className="btn btn-primary"
+            onClick={() => {
+              clear()
+              setOrdered(true)
+            }}
+          >
+            Beställ för upphämtning
+          </div>
         </>
       )}
     </div>

@@ -11,18 +11,35 @@ export default function Header() {
     <header className="header">
       <div className="header-inner">
         <Link to="/" className="logo">
-          <img src="/images/logo.png" alt="Fikabaren" width="1600" height="480" />
+          <img
+            src="/images/logo.png"
+            alt="Fikabaren"
+            width="1600"
+            height="480"
+          />
         </Link>
 
         <nav className={`nav ${open ? 'nav-open' : ''}`} aria-label="Huvudmeny">
-          <NavLink to="/" end onClick={() => setOpen(false)}>Hem</NavLink>
-          <NavLink to="/meny" onClick={() => setOpen(false)}>Meny</NavLink>
-          <NavLink to="/om-oss" onClick={() => setOpen(false)}>Om oss</NavLink>
-          <NavLink to="/kontakt" onClick={() => setOpen(false)}>Kontakt</NavLink>
+          <NavLink to="/" end onClick={() => setOpen(false)}>
+            Hem
+          </NavLink>
+          <NavLink to="/meny" onClick={() => setOpen(false)}>
+            Meny
+          </NavLink>
+          <NavLink to="/om-oss" onClick={() => setOpen(false)}>
+            Om oss
+          </NavLink>
+          <NavLink to="/kontakt" onClick={() => setOpen(false)}>
+            Kontakt
+          </NavLink>
         </nav>
 
         <div className="header-actions">
-          <Link to="/varukorg" className="cart-link" aria-label={`Varukorg, ${count} varor`}>
+          <Link
+            to="/varukorg"
+            className="cart-link"
+            aria-label={`Varukorg, ${count} varor`}
+          >
             <Icon name="ShoppingBag" size={22} />
             {count > 0 && <span className="cart-count">{count}</span>}
           </Link>
