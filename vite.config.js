@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     outDir: 'dist',
-    minify: false,
+    minify: true,
     cssMinify: false,
     cssCodeSplit: false,
     assetsInlineLimit: 0,
