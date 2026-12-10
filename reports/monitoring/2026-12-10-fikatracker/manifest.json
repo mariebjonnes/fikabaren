@@ -1,0 +1,38 @@
+[
+  {
+    "url": "https://fikabaren.onrender.com/",
+    "isRepresentativeRun": true,
+    "htmlPath": "/home/runner/work/fikabaren/fikabaren/reports/lighthouse-ci/fikabaren_onrender_com--2026_12_10_13_55_39.report.html",
+    "jsonPath": "/home/runner/work/fikabaren/fikabaren/reports/lighthouse-ci/fikabaren_onrender_com--2026_12_10_13_55_39.report.json",
+    "summary": {
+      "performance": 0.52,
+      "accessibility": 0.95,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  },
+  {
+    "url": "https://fikabaren.onrender.com/meny",
+    "isRepresentativeRun": true,
+    "htmlPath": "/home/runner/work/fikabaren/fikabaren/reports/lighthouse-ci/fikabaren_onrender_com-meny-2026_12_10_13_55_55.report.html",
+    "jsonPath": "/home/runner/work/fikabaren/fikabaren/reports/lighthouse-ci/fikabaren_onrender_com-meny-2026_12_10_13_55_55.report.json",
+    "summary": {
+      "performance": 0.73,
+      "accessibility": 0.95,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  },
+  {
+    "url": "https://fikabaren.onrender.com/om-oss",
+    "isRepresentativeRun": true,
+    "htmlPath": "/home/runner/work/fikabaren/fikabaren/reports/lighthouse-ci/fikabaren_onrender_com-om_oss-2026_12_10_13_56_08.report.html",
+    "jsonPath": "/home/runner/work/fikabaren/fikabaren/reports/lighthouse-ci/fikabaren_onrender_com-om_oss-2026_12_10_13_56_08.report.json",
+    "summary": {
+      "performance": 0.66,
+      "accessibility": 0.96,
+      "best-practices": 1,
+      "seo": 0.82
+    }
+  }
+]
