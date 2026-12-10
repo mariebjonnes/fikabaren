@@ -1,7 +1,7 @@
-import orderBy from 'lodash/orderBy'
-import meanBy from 'lodash/meanBy'
-import take from 'lodash/take'
-import cloneDeep from 'lodash/cloneDeep'
+import orderBy from 'lodash/orderBy.js'
+import meanBy from 'lodash/meanBy.js'
+import take from 'lodash/take.js'
+import cloneDeep from 'lodash/cloneDeep.js'
 
 const POSITIVE = [
   'fantastisk',

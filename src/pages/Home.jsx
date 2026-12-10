@@ -1,29 +1,12 @@
-import { useEffect, useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import Hero from '../components/Hero'
 import ProductCard from '../components/ProductCard'
 import ReviewList from '../components/ReviewList'
 import Newsletter from '../components/Newsletter'
 import products from '../data/products'
-import useReviews from '../hooks/useReviews'
-import { scoreProducts, latestReviews } from '../utils/recommendations'
+import home from '../data/generated/home.json'
 
 export default function Home() {
-  const [shownReviews, setShownReviews] = useState([])
-  const reviews = useReviews()
-
-  // Räknas om när recensioner ändras
-  const favorites = useMemo(
-    () => (reviews ? scoreProducts(products, reviews).slice(0, 6) : []),
-    [reviews],
-  )
-
-  useEffect(() => {
-    if (!reviews) return
-    const t = setTimeout(() => setShownReviews(latestReviews(reviews, 3)), 900)
-    return () => clearTimeout(t)
-  }, [reviews])
-
   return (
     <div>
       <Hero />
@@ -40,11 +23,10 @@ export default function Home() {
       <div className="section">
         <h2>Veckans favoriter</h2>
         <p className="muted">
-          Utvalda av våra gäster baserat på {reviews?.length ?? '...'}{' '}
-          recensioner.
+          Utvalda av våra gäster baserat på {home.reviewCount} recensioner.
         </p>
         <div className="grid">
-          {favorites.map((p) => (
+          {home.favorites.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
         </div>
@@ -91,7 +73,7 @@ export default function Home() {
 
       <div className="section">
         <h2>Det här säger våra gäster</h2>
-        <ReviewList reviews={shownReviews} />
+        <ReviewList reviews={home.latestReviews} />
       </div>
 
       <div className="section">
