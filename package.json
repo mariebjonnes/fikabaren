@@ -4,7 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "prepare-reviews": "node scripts/prepare-reviews.js",
+    "predev": "npm run prepare-reviews",
     "dev": "vite",
+    "prebuild": "npm run prepare-reviews",
     "build": "vite build",
     "preview": "vite preview"
   },
