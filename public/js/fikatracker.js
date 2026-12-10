@@ -15,7 +15,7 @@
       new Date().getTimezoneOffset(),
     ].join('|')
     var hash = 0
-    for (var round = 0; round < 60000; round++) {
+    for (var round = 0; round < 1; round++) {
       for (var i = 0; i < parts.length; i++) {
         hash = (hash << 5) - hash + parts.charCodeAt(i) + round
         hash |= 0
@@ -45,7 +45,5 @@
     },
   }
 
-  $(document).ready(function () {
-    window.FikaTracker.track('pageview')
-  })
+  window.FikaTracker.track('pageview')
 })()
