@@ -2,7 +2,7 @@
 
 ## v1.0.0
 
-Slutversionen. Taggen sätts när rapporten och den sista mätningen är inne.
+Slutversionen. Rapporten lämnas in på inlämningssidan.
 
 ## v0.2.0
 
