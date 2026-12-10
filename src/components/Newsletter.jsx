@@ -6,7 +6,7 @@ export default function Newsletter() {
 
   return (
     <div className="newsletter">
-      <h4>Få veckans bakverk i inkorgen</h4>
+      <h2>Få veckans bakverk i inkorgen</h2>
       {done ? (
         <p>Tack! Vi hör av oss snart.</p>
       ) : (

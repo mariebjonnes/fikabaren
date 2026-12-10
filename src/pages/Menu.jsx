@@ -32,7 +32,7 @@ export default function Menu() {
 
   return (
     <div className="page">
-      <div className="page-title">Vår meny</div>
+      <h1 className="page-title">Vår meny</h1>
       <p className="muted">
         Allt bakas på plats varje morgon. Fråga personalen om allergener.
       </p>
@@ -83,7 +83,7 @@ export default function Menu() {
 
       {Object.keys(grouped).map((cat) => (
         <div key={cat} className="menu-group">
-          <h4>{categories[cat]}</h4>
+          <h2>{categories[cat]}</h2>
           <div className="grid">
             {grouped[cat].map((p) => (
               <ProductCard key={p.id} product={p} />

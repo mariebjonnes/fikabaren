@@ -36,7 +36,7 @@ const years = ['2019', '2020', '2021', '2022', '2023', '2024', '2025']
 export default function About() {
   return (
     <div className="page">
-      <div className="page-title">Om Fikabaren</div>
+      <h1 className="page-title">Om Fikabaren</h1>
       <img
         src="/images/about/interior.jpg"
         alt="Fikabarens interiör"
@@ -58,7 +58,7 @@ export default function About() {
         </p>
       </div>
 
-      <h3>Fikabaren i siffror</h3>
+      <h2>Fikabaren i siffror</h2>
       <div className="charts">
         <div className="chart">
           <Bar
@@ -90,7 +90,7 @@ export default function About() {
         </div>
       </div>
 
-      <h3>Vi som jobbar här</h3>
+      <h2>Vi som jobbar här</h2>
       <div className="team">
         {team.map((m) => (
           <div key={m.name} className="team-member">

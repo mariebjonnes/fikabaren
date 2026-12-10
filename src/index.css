@@ -37,6 +37,8 @@ a {
   text-decoration: underline;
 }
 
+h1,
+h2,
 h3,
 h4,
 h5,
@@ -60,6 +62,11 @@ h4 {
 h5 {
   font-size: 1.6rem;
   margin: 2rem 0 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
 }
 
 .muted {
@@ -176,6 +183,8 @@ h5 {
 .hero-overlay {
   padding: 2rem;
   max-width: 720px;
+  background: rgba(42, 24, 16, 0.72);
+  border-radius: 8px;
 }
 
 .hero-title {
@@ -186,7 +195,7 @@ h5 {
 }
 
 .hero-text {
-  color: #d9c7b0;
+  color: #fff;
   font-size: 1.2rem;
   margin-bottom: 2rem;
 }
